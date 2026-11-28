@@ -69,6 +69,7 @@ CAMS = {
     "side": ((0, 1, 0), (0, 0, 1), (-1, 0, 0)),
     "top": ((1, 0, 0), (0, 1, 0), (0, 0, -1)),
     "hero": camera(32, 20),
+    "rear34": camera(148, 18),
 }
 
 class View:
@@ -145,16 +146,51 @@ foot = (0, P["stem_y"], bt)
 WX, PX, FY = P["watch_x"], P["pods_x"], P["front_y"]
 flat_y = FY - P["post_d"]/2 + 1.5            # post front flat (puck face)
 
+
+# ---------- rounded solids: stacked rings, hulled pairwise ----------
+def ring_profile(z0, z1, top_r=0.0, flare_r=0.0, n=5):
+    """List of (z, offset) from bottom to top. offset > 0 grows the outline
+    (concave blend into the surface below), offset < 0 shrinks it (convex round)."""
+    out = []
+    if flare_r > 0:
+        for k in range(n + 1):
+            t = math.radians(90 * k / n)
+            out.append((z0 + flare_r * (1 - math.cos(t)), flare_r * (1 - math.sin(t))))
+    else:
+        out.append((z0, 0.0))
+    if top_r > 0:
+        for k in range(n + 1):
+            t = math.radians(90 * k / n)
+            out.append((z1 - top_r + top_r * math.sin(t), -top_r * (1 - math.cos(t))))
+    else:
+        out.append((z1, 0.0))
+    return out
+
+def ringstack(v, rings, side, top=None, top_from=None):
+    """rings: list of 3D outlines bottom to top. Hull each consecutive pair.
+    Rings from index top_from on are painted with top (the rounded shoulder)."""
+    for i in range(len(rings) - 1):
+        fill = top if (top and top_from is not None and i >= top_from) else side
+        v.poly(hull([v.p(q) for q in rings[i] + rings[i + 1]]), fill, fill, 0.9, raw=True)
+
+def vertical_solid(v, outline_at, cx, cy, z0, z1, top_r, flare_r, light, cap=True):
+    prof = ring_profile(z0, z1, top_r, flare_r)
+    rings = [place(outline_at(o), (cx, cy, z), (1, 0, 0), (0, 1, 0)) for z, o in prof]
+    g = v.grad(rings[0] + rings[-1], light)
+    up = dot(v.d, (0, 0, 1)) < -0.05
+    n_flare = 6 if flare_r > 0 else 1
+    ringstack(v, rings, g, BODY_TOP if up else None, len(rings) - 4 if up else None)
+    if cap and up:
+        v.poly(rings[-1], BODY_TOP)
+    return rings
+
 def draw_base(v):
     ch = P["base_chamfer"]
     z0 = place(pill(bl, bw, ch), (0, 0, 0), (1, 0, 0), (0, 1, 0))
     z1 = place(pill(bl, bw), (0, 0, ch), (1, 0, 0), (0, 1, 0))
-    z2 = place(pill(bl, bw), (0, 0, bt), (1, 0, 0), (0, 1, 0))
     v.solid(z0, z1, BODY_DK)
-    g = v.grad(z1 + z2, [(0, BODY_SH), (0.55, BODY), (1, BODY_SH)])
-    v.solid(z1, z2, g)
-    if dot(v.d, (0, 0, 1)) < -0.05:   # top visible
-        v.poly(z2, BODY_TOP)
+    vertical_solid(v, lambda o: pill(bl, bw, -o), 0, 0, ch, bt, P["soft_r"], 0,
+                   [(0, BODY_SH), (0.55, BODY), (1, BODY_SH)])
 
 def draw_shadow(v, w, h):
     # soft contact shadow under the base
@@ -168,22 +204,53 @@ def draw_shadow(v, w, h):
         cy = (min(ys)+max(ys))/2 + 10
     v.out.append(f'<ellipse cx="{cx:.1f}" cy="{cy:.1f}" rx="{rx:.1f}" ry="{ry:.1f}" fill="url(#sh)"/>')
 
+def stem_rings():
+    """Horizontal slices (so the flare sits flat on the base), last ring square to the stem at the pad centre."""
+    H, fb = P["pad_z"] - bt, P["foot_blend_r"]
+    tc = P["stem_t"] / math.cos(T)          # horizontal thickness of the leaning stem
+    rings = []
+    hs = [fb * (1 - math.cos(math.radians(90 * k / 6))) for k in range(7)] + [H * f for f in (0.35, 0.7)]
+    for h in hs:
+        w = P["stem_w_foot"] + (P["stem_w"] - P["stem_w_foot"]) * h / H
+        e = fb - math.sqrt(max(0.0, fb*fb - (fb - h)**2)) if h < fb else 0.0
+        c = (0, P["stem_y"] + h * math.tan(T) + tc / 2, bt + h)
+        rings.append(place(rrect(w + 2*e, tc + 2*e, P["stem_r"] + e), c, (1, 0, 0), (0, 1, 0)))
+    rings.append(place(rrect(P["stem_w"], P["stem_t"], P["stem_r"]), add(B, mul(n_f, -P["stem_t"]/2)), ex, n_f))
+    return rings
+
 def draw_stem(v):
-    # stem sits fully behind the pad back plane; bottom edge flat on the base top
-    a = mul(ex, P["stem_w"]/2); b = mul(n_f, -P["stem_t"])
-    bf = (0, P["stem_y"], bt)
-    bb = (0, P["stem_y"] + P["stem_t"]/math.cos(T), bt)
-    tb = add(B, b)
-    bot = [add(bf, a), add(bf, mul(a, -1)), add(bb, mul(a, -1)), add(bb, a)]
-    top = [add(B, a), add(B, mul(a, -1)), add(tb, mul(a, -1)), add(tb, a)]
-    g = v.grad(bot + top, [(0, STEM_SH), (0.5, STEM), (1, STEM_SH)])
-    v.solid(bot, top, g)
+    rings = stem_rings()
+    # the blend reads as the base rising into the stem: body colour at the foot, metal at the top
+    gf = v.grad(rings[0] + rings[6], [(0, STEM), (0.55, STEM), (1, BODY_TOP)], vertical=True)
+    g = v.grad(rings[-1] + rings[6], [(0, STEM_SH), (0.5, STEM), (1, STEM_SH)])
+    ringstack(v, rings[:7], gf)
+    ringstack(v, rings[6:], g)
+
+def draw_hub(v):
+    """Round hub behind the pad; the stem grows out of it."""
+    r, t, sr = P["hub_d"]/2, P["hub_t"], P["soft_r"]
+    rings = []
+    for k in range(6):
+        a = math.radians(90 * k / 5)
+        rings.append(place(circle(r - sr * (1 - math.sin(a))), add(B, mul(n_f, -t + sr * (1 - math.cos(a)))), ex, up_t))
+    rings.append(place(circle(r), B, ex, up_t))
+    g = v.grad(rings[0] + rings[-1], [(0, STEM_SH), (0.5, STEM), (1, STEM_SH)])
+    ringstack(v, rings, g)
+    if dot(v.d, n_f) > 0:
+        v.poly(rings[0], STEM)
 
 def draw_pad(v):
-    back = place(circle(P["pad_d"]/2), B, ex, up_t)
-    front = place(circle(P["pad_d"]/2), padF, ex, up_t)
-    g = v.grad(back + front, [(0, STEM_SH), (0.5, STEM), (1, STEM_SH)])
-    v.solid(back, front, g)
+    r, t, fr = P["pad_d"]/2, P["pad_t"], P["fillet_r"]
+    rings = []
+    for k in range(5):
+        a = math.radians(90 * k / 4)
+        rings.append(place(circle(r - fr * (1 - math.sin(a))), add(B, mul(n_f, fr * (1 - math.cos(a)))), ex, up_t))
+    for k in range(5):
+        a = math.radians(90 * k / 4)
+        rings.append(place(circle(r - fr * (1 - math.cos(a))), add(B, mul(n_f, t - fr + fr * math.sin(a))), ex, up_t))
+    g = v.grad(rings[0] + rings[-1], [(0, STEM_SH), (0.5, STEM), (1, STEM_SH)])
+    ringstack(v, rings, g)
+    front = rings[-1]
     if dot(v.d, n_f) < 0:
         v.poly(front, "#1E1F22")
         v.poly(place(circle(P["puck_d"]/2), padF, ex, up_t), "#E9E8E5")
@@ -229,15 +296,9 @@ def draw_phone(v, landscape=True, clock=True):
             v.poly(place(circle(P["flash_d"]/2, 24), c, ex, up_t), "#C9C3B6")
 
 def draw_post(v):
-    r = P["post_d"]/2; top = P["post_h"]; f = 6
-    c0 = place(circle(r), (WX, FY, bt), (1, 0, 0), (0, 1, 0))
-    c1 = place(circle(r), (WX, FY, top - f), (1, 0, 0), (0, 1, 0))
-    c2 = place(circle(r - f), (WX, FY, top), (1, 0, 0), (0, 1, 0))
-    g = v.grad(c0 + c1, [(0, BODY_SH), (0.45, BODY), (1, BODY_SH)])
-    v.solid(c0, c1, g)
-    v.solid(c1, c2, g)
-    if dot(v.d, (0, 0, 1)) < -0.05:
-        v.poly(c2, BODY_TOP)
+    r = P["post_d"]/2
+    vertical_solid(v, lambda o: circle(r + o), WX, FY, bt, P["post_h"], 3 * P["fillet_r"], P["soft_r"],
+                   [(0, BODY_SH), (0.45, BODY), (1, BODY_SH)])
     # chin rest
     cw = 22
     cz = P["chin_z"]
@@ -271,13 +332,11 @@ def draw_band(v):
     v.solid(lo, hi, "#3B3C40")
 
 def draw_cradle(v, pods=True):
-    o = rrect(P["cradle_l"], P["cradle_t"], 9)
-    b = place(o, (PX, FY, bt), (1, 0, 0), (0, 1, 0))
-    t = place(o, (PX, FY, P["pods_top_z"]), (1, 0, 0), (0, 1, 0))
-    g = v.grad(b + t, [(0, BODY_SH), (0.5, BODY), (1, BODY_SH)])
-    v.solid(b, t, g, BODY_TOP if dot(v.d, (0, 0, 1)) < -0.05 else None)
+    cr = 2 * P["wall"]
+    vertical_solid(v, lambda o: rrect(P["cradle_l"] + 2*o, P["cradle_t"] + 2*o, cr + o), PX, FY, bt, P["pods_top_z"],
+                   P["soft_r"], P["soft_r"], [(0, BODY_SH), (0.5, BODY), (1, BODY_SH)])
     if dot(v.d, (0, 0, 1)) < -0.05:
-        v.poly(place(rrect(P["well_l"], P["well_t"], 7), (PX, FY, P["pods_top_z"]), (1, 0, 0), (0, 1, 0)), WELL)
+        v.poly(place(rrect(P["well_l"], P["well_t"], cr), (PX, FY, P["pods_top_z"]), (1, 0, 0), (0, 1, 0)), WELL)
     if pods:
         po = rrect(P["pods_w"], P["pods_t"], 9)
         zb = P["pods_top_z"] if dot(v.d, (0, 0, 1)) < -0.05 or abs(dot(v.d, (0, 0, 1))) < 0.05 else P["pods_floor_z"]
@@ -298,6 +357,7 @@ def view_front(portrait=False):
     v = View("front", k, W/2, H - 110)
     draw_shadow(v, W, H)
     draw_stem(v)
+    draw_hub(v)
     draw_pad(v)
     draw_phone(v, landscape=not portrait)
     draw_base(v)
@@ -324,6 +384,7 @@ def view_hero():
     draw_shadow(v, W, H)
     draw_base(v)
     draw_stem(v)
+    draw_hub(v)
     draw_pad(v)
     draw_phone(v, landscape=True)
     draw_band(v)
@@ -340,6 +401,7 @@ def view_side():
     draw_post(v)
     draw_watch(v)
     draw_stem(v)
+    draw_hub(v)
     draw_pad(v)
     draw_phone(v, landscape=True)
     draw_cradle(v)
@@ -363,6 +425,7 @@ def view_top():
     draw_watch(v)
     draw_cradle(v)
     draw_stem(v)
+    draw_hub(v)
     draw_pad(v)
     draw_phone(v, landscape=True, clock=False)
     # hidden: steel plate and cable channels (dashed)
@@ -391,6 +454,7 @@ def view_back():
     draw_post(v)
     draw_phone(v, landscape=True)
     draw_pad(v)
+    draw_hub(v)
     draw_stem(v)
     draw_base(v)
     # rear grooves with cables, and the single exit
@@ -399,7 +463,7 @@ def view_back():
         d = "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in pts)
         v.out.append(f'<path d="{d}" fill="none" stroke="#1B1B1E" stroke-width="{w*k:.1f}" stroke-linecap="round" stroke-linejoin="round"/>')
         v.out.append(f'<path d="{d}" fill="none" stroke="#4A4A4F" stroke-width="{w*k*0.35:.1f}" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>')
-    cable([(0, P["stem_y"] + P["stem_t"]/math.cos(T), bt), add(B, mul(n_f, -P["stem_t"]))], P["cable_d"])
+    cable([(0, P["stem_y"] + P["stem_t"]/math.cos(T) + 2, bt + 2), add(B, mul(n_f, -P["hub_t"] - 0.5))], P["cable_d"])
     ex_y = bw/2
     eo = place(rrect(P["exit_w"], P["exit_h"], 2.5), (0, ex_y, P["exit_h"]/2 + 0.6), (1, 0, 0), (0, 0, 1))
     v.poly(eo, WELL)
@@ -410,6 +474,22 @@ def view_back():
     pe = v.p((0, ex_y, P["exit_h"]))
     v.text(pe[0], pe[1] - 30, f'one exit  {P["exit_w"]:.1f} × {P["exit_h"]:.1f}', 13, "#E39A5B", "middle")
     v.line((pe[0], pe[1] - 24), (pe[0], pe[1] - 6), "#E39A5B", 1)
+    return v.svg(W, H)
+
+def view_rear34():
+    W, H, k = 1100, 760, 3.2
+    v = View("rear34", k, W/2, H/2 + 170)
+    draw_shadow(v, W, H)
+    draw_base(v)
+    draw_watch(v)
+    draw_post(v)
+    draw_cradle(v)
+    draw_phone(v, landscape=True)
+    draw_pad(v)
+    draw_hub(v)
+    draw_stem(v)
+    pe = v.p((0, bw/2, P["exit_h"]/2 + 0.6))
+    v.out.append(f'<ellipse cx="{pe[0]:.1f}" cy="{pe[1]:.1f}" rx="{P["exit_w"]/2*k*0.75:.1f}" ry="{P["exit_h"]/2*k:.1f}" fill="#141417"/>')
     return v.svg(W, H)
 
 # ---------- artboard wrapper ----------
@@ -472,8 +552,13 @@ f1 = lambda k: f"{P[k]:.1f}"
 write("Main.dc.html", "Dock hero view", "Concept 01 / three-quarter view", "Floating-pad 3-in-1 dock",
       f"base {bl:.0f} × {bw:.0f} × {bt:.0f} mm\npad lean {P['pad_tilt']:.0f}°  ·  pad centre {f1('pad_z')} mm",
       view_hero(),
-      "iPhone 16 Pro floats on a MagSafe pad on one slim leaning stem. Watch rests on a chin-rest post at the left, AirPods Pro 2 stand in a raised cradle at the right. A steel plate in the pill-shaped base keeps it planted.",
+      "iPhone 16 Pro floats on a MagSafe pad held by a tapered stem that grows out of a round hub and flows into the base. Watch rests on a chin-rest post at the left, AirPods Pro 2 stand in a raised cradle at the right. A steel plate in the pill-shaped base keeps it planted.",
       1440, 900)
+write("Rear-Structure.dc.html", "Rear three-quarter, stem structure", "Concept 07 / rear three-quarter", "Stem and hub",
+      f"stem {P['stem_w_foot']:.0f} to {P['stem_w']:.0f} wide  ·  hub {f1('hub_d')}\nblend R{P['foot_blend_r']:.0f} at base  ·  soft edges R{P['soft_r']:.0f}",
+      view_rear34(),
+      "The stem tapers from stem_w_foot at the base to stem_w at the pad, with rounded long edges (stem_r) and an R8 blend into the base. A round hub (hub_d) behind the pad spreads the load into the pad. Every outer edge is softened with soft_r.",
+      1200, 900)
 write("Front-StandBy.dc.html", "Front, landscape StandBy", "Concept 02 / front elevation", "Landscape StandBy",
       f"phone bottom clears post by {f1('land_gap')}\nand AirPods case by {f1('land_gap_pods')} mm",
       view_front(False),
@@ -513,12 +598,13 @@ canvas = {
         "Side-Profile.dc.html": {"x": 0, "y": 1020, "w": 1200, "h": 900, "title": "04 Side profile"},
         "Top-Plan.dc.html": {"x": 1280, "y": 1020, "w": 1200, "h": 900, "title": "05 Top plan"},
         "Back-Cable-Exit.dc.html": {"x": 2560, "y": 1020, "w": 1200, "h": 900, "title": "06 Back, cable exit"},
+        "Rear-Structure.dc.html": {"x": 4080, "y": 0, "w": 1200, "h": 900, "title": "07 Rear three-quarter, stem and hub"},
     },
-    "order": ["Main.dc.html", "Front-StandBy.dc.html", "Front-Portrait.dc.html", "Side-Profile.dc.html", "Top-Plan.dc.html", "Back-Cable-Exit.dc.html"],
+    "order": ["Main.dc.html", "Front-StandBy.dc.html", "Front-Portrait.dc.html", "Side-Profile.dc.html", "Top-Plan.dc.html", "Back-Cable-Exit.dc.html", "Rear-Structure.dc.html"],
     "notes": {
         "title": {"x": 0, "y": -300, "text": "Floating-pad 3-in-1 dock: concept views from the real parameters", "kind": "title1", "maxW": 4000},
         "cad": {"x": -560, "y": 0, "w": 460, "fill": "orange", "size": "m",
-                "text": "What the renders changed in the CAD:\n1. Pad kept at puck_d + 2 x wall (63.4). A bigger pad hits the camera plateau: cam_gap is only 1.5 mm.\n2. float_gap 30 so the portrait phone floats 32.5 mm above the base.\n3. Watch post and AirPods cradle mirrored (watch_x = -pods_x) for a calm front view.\n4. Pill base (base_r = base_w / 2) with a 3 mm bottom chamfer as a shadow line.\n5. One back exit, cables in open grooves, no threading."},
+                "text": "What the renders changed in the CAD:\n1. Pad kept at puck_d + 2 x wall (63.4). A bigger pad hits the camera plateau: cam_gap is only 1.5 mm.\n2. float_gap 30 so the portrait phone floats 32.5 mm above the base.\n3. Watch post and AirPods cradle mirrored (watch_x = -pods_x) for a calm front view.\n4. Pill base (base_r = base_w / 2) with a 3 mm bottom chamfer as a shadow line.\n5. One back exit, cables in open grooves, no threading.\n6. Soft edges: soft_r 3 on every outer edge and where post and cradle meet the base.\n7. Stronger phone support: stem tapers 32 to 22, R8 blend into the base, round hub (hub_d 38) behind the pad."},
     },
     "designSystems": [],
 }

@@ -1,7 +1,7 @@
-# Floating-pad 3-in-1 dock: Fusion guide, Part 1 (steps 0 to 6)
+# Floating-pad 3-in-1 dock: Fusion guide, Part 1 (steps 0 to 7)
 
-Part 1 builds the main body: parameters, pill base, watch post, AirPods cradle, stem and MagSafe pad.
-Part 2 (watch pocket, chin rest, cable grooves, fillets), Part 3 (underside: plate pocket, channels,
+Part 1 builds the main body: parameters, pill base, watch post, AirPods cradle, tapered stem, hub,
+MagSafe pad and soft edges. Part 2 (watch pocket, chin rest, cable grooves, small fillets), Part 3 (underside: plate pocket, channels,
 exit, feet) and Part 4 (appearances, renders, drawing, export) come later.
 
 Coordinates in this guide: X = left to right, Y = front to back (back is +Y), Z = up.
@@ -44,12 +44,12 @@ The script folder holds two files: `PhoneStandParameters.py` and `PhoneStandPara
 2. Select **PhoneStandParameters** > **Run**.
 
 Check: a message box says
-`Added 87, updated 0 (total 87 parameters).` and `All derived values match.`
+`Added 93, updated 0 (total 93 parameters).` and `All derived values match.`
 No "CHECK FAILED" line.
 
 3. **SOLID** > **MODIFY** > **Change Parameters**. Expand **User Parameters**.
 
-Check: 87 rows, 22 starred (the star column on the left). Spot values:
+Check: 93 rows, 23 starred (the star column on the left). Spot values:
 `pad_z` = 126.805 mm, `pad_y` = 38.082 mm, `stem_len` = 108.502 mm, `post_h` = 77.75 mm,
 `pods_top_z` = 45.10 mm, `cam_gap` = 1.505 mm.
 
@@ -223,38 +223,75 @@ Point B horizontal distance from origin: **38.082** (`pad_y`). B is the pad cent
 
 7. **FINISH SKETCH**. Rename `Stem profile`.
 8. **Extrude**: profile = the 4-sided shape.
-   **Direction**: Symmetric. **Measurement**: Whole Length. **Distance**: `stem_w` (**22.00**).
+   **Direction**: Symmetric. **Measurement**: Whole Length. **Distance**: `stem_w_foot` (**32.00**).
    **Operation**: Join. **OK**.
+   (It starts at the foot width. Step 5b trims the sides to the taper.)
 
-Check: the stem stands on the base, 22 wide, leaning back. From **FRONT** it is centred on the origin.
+Check: the stem stands on the base, 32 wide, leaning back. From **FRONT** it is centred on the origin.
 From **RIGHT** its front face makes 15 deg with vertical.
+
+### 5b. Taper the stem (32 wide at the base, 22 at the pad)
+1. **Create Sketch** > click the **XZ** plane (the front plane). Look from **FRONT**.
+2. Right side: **CREATE** > **Line**, one closed 4-sided shape:
+   - E: rough point (11, 127) (top, at the pad centre height).
+   - F: rough point (16, 22) (on the base top, at the stem foot corner).
+   - G: rough point (20, 22).
+   - H: rough point (20, 127). Back to E.
+3. Constraints: **Horizontal/Vertical** on F-G and E-H (horizontal) and G-H (vertical).
+   Draw a vertical construction line from the origin up (the centre line).
+4. Dimensions (D):
+   - E to the centre line, horizontal: `stem_w / 2` (**11.00**).
+   - F to the centre line, horizontal: `stem_w_foot / 2` (**16.00**).
+   - F to the origin, vertical: `base_t` (**22.00**).
+   - E to the origin, vertical: `pad_z` (**126.805**).
+   - F to G: `4` (just a margin so the cut clears the side face). E to H horizontal: `9`.
+5. **CREATE** > **Mirror**: objects = the 4 lines, mirror line = the construction centre line.
+
+Check: fully constrained. Two thin slivers, one each side, outside a 32-to-22 trapezoid.
+
+6. **FINISH SKETCH**. Rename `Stem taper`.
+7. **Extrude**: profiles = both slivers (Shift-click). **Direction**: Symmetric.
+   **Extent**: All. **Operation**: Cut. **OK**.
+
+Check: from **FRONT**, the stem is 32.00 wide where it meets the base and 22.00 at the top.
+Post and cradle are untouched (they are more than 20 mm from the centre line).
 
 9. **File** > **Save** (comment: `Step 5 stem`).
 
 ---
 
-## Step 6. MagSafe pad and puck pocket
+## Step 6. Hub, MagSafe pad and puck pocket
 
-### 6a. Pad disc
+### 6a. Hub (round boss behind the pad, the stem grows out of it)
 1. **Create Sketch** > click the **front face of the stem** (the leaning face, facing front).
 2. **CREATE** > **Circle** > **Center Diameter Circle**. Centre: click near the middle of the
-   **top edge** of that face. Any size, about 60.
+   **top edge** of that face.
 3. Constraints: **Midpoint**: the circle centre, then the top edge of the stem front face
    (if the edge is not in the sketch, first **Project / Include** > **Project** that edge).
-4. Dimension (D): circle diameter `pad_d`. Expected **63.40**.
+4. Dimension (D): diameter `hub_d`. Expected **38.04**.
+5. Also draw the pad circle now, same centre: **Center Diameter Circle**, click the same centre
+   point (it snaps). Dimension: `pad_d`. Expected **63.40**.
 
-Check: fully constrained. The circle centre is point B from step 5.
+Check: fully constrained. Both circles centre on point B from step 5.
 
-5. **FINISH SKETCH**. Rename `Pad`.
-6. **Extrude**: profile = the circle (pick the full circle region; if Fusion splits it into
-   two regions where it crosses the stem face edge, Shift-click both).
+6. **FINISH SKETCH**. Rename `Hub and pad`.
+7. **Extrude**: profile = the inner circle (hub_d) region(s). **Distance**: `hub_t`, pointing
+   **backward** (into and behind the stem). Expected **12.00**. **Operation**: Join. **OK**.
+
+Check: from **BACK**, a 38.04 round hub sits at the top of the stem, flush with the stem back.
+
+### 6b. Pad disc
+1. In the browser, click the eye of `Hub and pad` to show the sketch again.
+2. **Extrude**: profile = the ring between the two circles **and** the inner circle
+   (Shift-click every region inside the 63.40 circle).
    **Distance**: `pad_t`, pointing **forward** (away from the stem). Expected **7.50**.
    **Operation**: Join. **OK**.
+3. Hide the sketch again.
 
 Check: from **RIGHT**, the pad is a 7.50 thick disc in front of the stem top, leaning 15 deg.
-Its lower half covers the top of the stem; nothing of the stem shows in front of the pad.
+Nothing of the stem shows in front of the pad.
 
-### 6b. Puck pocket
+### 6c. Puck pocket
 1. **Create Sketch** > click the **front face of the pad**.
 2. **Center Diameter Circle**, centre near the pad centre.
 3. Constraints: **Concentric**: new circle and the pad outer edge.
@@ -267,13 +304,44 @@ Check:
 - Measure pocket floor to pad back face: **3.00** (`pad_skin`).
 - Ring of pad around the pocket: (63.40 - 55.70) / 2 = **3.85** wide.
 - Measure pocket floor centre to the XY plane: about **127.6** (pad_z plus the 3 mm skin times sin 15 deg).
-  If you get 126.805 you measured the back face; that is fine too.
 
-7. **File** > **Save** (comment: `Step 6 pad`).
+7. **File** > **Save** (comment: `Step 6 hub and pad`).
 
-End of Part 1. You now have the full silhouette that matches the concept renders:
-pill base, watch post left, AirPods cradle right, leaning stem and floating pad.
+---
+
+## Step 7. Soft edges (fillets that blend into the surfaces)
+
+Order matters: Fusion fillets best from small, local edges to big edge loops.
+Use **SOLID** > **MODIFY** > **Fillet** for each line below, one Fillet feature per line,
+so a failure is easy to find in the timeline. Set **Tangent chain** on (default).
+
+| # | Edges to click | Radius | Value |
+|---|---|---|---|
+| 7.1 | The 4 long edges of the stem (front 2, back 2) | `stem_r` | 4.00 |
+| 7.2 | The edge loop where the stem meets the base top | `foot_blend_r` | 8.00 |
+| 7.3 | The rear circular edge of the hub | `soft_r` | 3.00 |
+| 7.4 | Pad back rim and pad front outer rim (2 circles) | `fillet_r` | 2.00 |
+| 7.5 | Where the watch post meets the base top (1 circle) | `soft_r` | 3.00 |
+| 7.6 | Where the cradle meets the base top (1 loop) | `soft_r` | 3.00 |
+| 7.7 | Cradle top outer edge loop (not the well edge) | `soft_r` | 3.00 |
+| 7.8 | Base top outer edge loop (the pill outline) | `soft_r` | 3.00 |
+
+Notes:
+- 7.2: if Fusion says the fillet fails, the hub or taper cut left a tiny face at the foot.
+  Try `foot_blend_r - 2` (6.00) to see if it passes, then tell me; do not leave a typed number in.
+- 7.4: the pad front rim ring is only 3.85 wide; 2.00 leaves 1.85 of flat face round the pocket.
+- Do not fillet the bottom chamfer from step 2: it stays a crisp shadow line.
+- The post top already has its 6.00 round from step 3.
+
+Check: orbit round the model. No sharp outer edge is left except the bottom chamfer and the
+pocket and well openings (those get small fillets in Part 2). The silhouette should match
+the concept renders, including view 07 (rear three-quarter).
+
+**File** > **Save** (comment: `Step 7 soft edges`).
+
+End of Part 1. You now have the full body that matches the concept renders:
+pill base, watch post left, AirPods cradle right, tapered stem with hub, floating pad, soft edges.
 
 Not yet done (Parts 2 to 4): watch puck pocket and chin rest, open cable grooves (pad, stem, post),
-edge fillets, steel plate pocket, underside cable channels and back exit, foot pockets,
-appearances, renders, drawing and export.
+small fillets on pocket and well openings, steel plate pocket, underside cable channels and back exit,
+foot pockets, appearances, renders, drawing and export.

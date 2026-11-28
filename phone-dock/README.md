@@ -5,9 +5,9 @@ AirPods Pro 2 (USB-C) in a raised cradle, steel weight plate in a pill-shaped ba
 
 | File | What it is |
 |---|---|
-| `PhoneStandParameters/` | Fusion script + manifest. Creates or updates the 87 user parameters. |
+| `PhoneStandParameters/` | Fusion script + manifest. Creates or updates the 93 user parameters. |
 | `PARAMETERS.md` | Full parameter table: expression, value Fusion should show, unit, star, comment. |
-| `GUIDE-Part1.md` | Click-by-click Fusion steps 0 to 6 (parameters, base, post, cradle, stem, pad). |
+| `GUIDE-Part1.md` | Click-by-click Fusion steps 0 to 7 (parameters, base, post, cradle, stem, hub, pad, soft edges). |
 | `params_model.py` | Single source of truth for the parameters. |
 | `build_script.py`, `build_table.py` | Regenerate the script and the table from the model. |
 | `render/gen.py` | Generates the concept-render artboards from the model (orthographic views). |

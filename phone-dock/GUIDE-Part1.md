@@ -1,8 +1,8 @@
 # Floating-pad 3-in-1 dock: Fusion guide, Part 1 (steps 0 to 7)
 
 Part 1 builds the main body: parameters, pill base, watch post, AirPods cradle, tapered stem, hub,
-MagSafe pad and soft edges. Part 2 (watch pocket, chin rest, cable grooves, small fillets), Part 3 (underside: plate pocket, channels,
-exit, feet) and Part 4 (appearances, renders, drawing, export) come later.
+MagSafe pad and soft edges. Then Part 2 (watch pocket, chin rest, cable paths), Part 3 (underside: plate pocket, channels,
+exit, feet) and Part 4 (materials, renders, drawing, export). Start from `BUILD.md`.
 
 Coordinates in this guide: X = left to right, Y = front to back (back is +Y), Z = up.
 "Rough point" means click near that spot; the dimensions fix it exactly.
@@ -44,12 +44,12 @@ The script folder holds two files: `PhoneStandParameters.py` and `PhoneStandPara
 2. Select **PhoneStandParameters** > **Run**.
 
 Check: a message box says
-`Added 93, updated 0 (total 93 parameters).` and `All derived values match.`
+`Added 100, updated 0 (total 100 parameters).` and `All derived values match.`
 No "CHECK FAILED" line.
 
 3. **SOLID** > **MODIFY** > **Change Parameters**. Expand **User Parameters**.
 
-Check: 93 rows, 23 starred (the star column on the left). Spot values:
+Check: 100 rows, 23 starred (the star column on the left). Spot values:
 `pad_z` = 126.805 mm, `pad_y` = 38.082 mm, `stem_len` = 108.502 mm, `post_h` = 77.75 mm,
 `pods_top_z` = 45.10 mm, `cam_gap` = 1.505 mm.
 

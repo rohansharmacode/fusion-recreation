@@ -1,6 +1,6 @@
 # Floating-pad dock: user parameters
 
-93 parameters, 23 starred. Generated from `params_model.py` (run `python3 build_table.py`).
+100 parameters, 23 starred. Generated from `params_model.py` (run `python3 build_table.py`).
 Driving = typed number. Derived = expression; the Value column is what Fusion should show.
 
 | # | Name | Expression | Value | Unit | Star | Comment |
@@ -79,25 +79,32 @@ Driving = typed number. Derived = expression; the Value column is what Fusion sh
 | 72 | `chin_z` | `watch_z - watch_case_w / 2` | 40.5 | mm |  | Chin rest top: watch case sits here |
 | 73 | `chin_d` | `8` | 8 | mm |  | Chin rest reach out of the post front |
 | 74 | `chin_t` | `wall` | 4 | mm |  | Chin rest lip thickness (earlier fix: not thinner than wall) |
-| 75 | `pods_well_d` | `15` | 15 | mm | yes | Depth the AirPods case sits in the cradle |
-| 76 | `pods_floor_z` | `plug_l - plug_tip + bend_r + cable_d / 2` | 30.1 | mm |  | Cradle floor height (earlier fix: room for plug + bend) |
-| 77 | `pods_top_z` | `pods_floor_z + pods_well_d` | 45.1 | mm |  | Cradle top height above table |
-| 78 | `well_l` | `pods_w + 2 * clearance` | 61.6 | mm |  | AirPods well length |
-| 79 | `well_t` | `pods_t + 2 * clearance` | 22.7 | mm |  | AirPods well depth (Y) |
-| 80 | `cradle_l` | `well_l + 2 * wall` | 69.6 | mm |  | Cradle outer length |
-| 81 | `cradle_t` | `well_t + 2 * wall` | 30.7 | mm |  | Cradle outer depth (Y) |
-| 82 | `plug_hole_w` | `plug_w + 2 * fit` | 12.65 | mm |  | Plug shaft width |
-| 83 | `plug_hole_t` | `plug_t + 2 * fit` | 6.8 | mm |  | Plug shaft thickness |
-| 84 | `chan_y` | `25` | 25 | mm |  | Y of the rear cable channel under the base |
-| 85 | `exit_w` | `3 * cable_d + 4 * clearance` | 15.8 | mm |  | Back exit width (3 cables side by side) |
-| 86 | `exit_h` | `cable_w` | 5.6 | mm |  | Back exit height |
-| 87 | `foot_x` | `base_l / 2 - 30` | 80 | mm |  | Foot centre X (both sides) |
-| 88 | `foot_y` | `base_w / 2 - 20` | 30 | mm |  | Foot centre Y (front and back) |
-| 89 | `foot_pocket` | `foot_t - foot_gap` | 2 | mm |  | Foot pocket depth |
-| 90 | `cam_gap` | `magsafe_y - pad_d / 2 - cam_inset - cam_h` | 1.505 | mm |  | CHECK > 0: camera plateau clears pad |
-| 91 | `portrait_gap` | `pad_z - phone_h / 2 * cos(pad_tilt) - base_t` | 32.549 | mm |  | CHECK > 0: portrait phone above base |
-| 92 | `land_gap` | `pad_z - phone_w / 2 * cos(pad_tilt) - post_h` | 14.547 | mm |  | CHECK > 0: landscape phone above watch post |
-| 93 | `land_gap_pods` | `pad_z - phone_w / 2 * cos(pad_tilt) - pods_floor_z - pods_h` | 16.997 | mm |  | CHECK > 0: landscape phone above AirPods |
+| 75 | `chin_w` | `22` | 22 | mm |  | Chin rest width (X) |
+| 76 | `watch_face_y` | `front_y - post_d / 2 + 1.5` | -31.25 | mm |  | Y of the watch puck face (plane for pocket and chin) |
+| 77 | `pods_well_d` | `15` | 15 | mm | yes | Depth the AirPods case sits in the cradle |
+| 78 | `pods_floor_z` | `plug_l - plug_tip + bend_r + cable_d / 2` | 30.1 | mm |  | Cradle floor height (earlier fix: room for plug + bend) |
+| 79 | `pods_top_z` | `pods_floor_z + pods_well_d` | 45.1 | mm |  | Cradle top height above table |
+| 80 | `well_l` | `pods_w + 2 * clearance` | 61.6 | mm |  | AirPods well length |
+| 81 | `well_t` | `pods_t + 2 * clearance` | 22.7 | mm |  | AirPods well depth (Y) |
+| 82 | `cradle_l` | `well_l + 2 * wall` | 69.6 | mm |  | Cradle outer length |
+| 83 | `cradle_t` | `well_t + 2 * wall` | 30.7 | mm |  | Cradle outer depth (Y) |
+| 84 | `plug_hole_w` | `plug_w + 2 * fit` | 12.65 | mm |  | Plug shaft width |
+| 85 | `plug_hole_t` | `plug_t + 2 * fit` | 6.8 | mm |  | Plug shaft thickness |
+| 86 | `chan_y` | `25` | 25 | mm |  | Y of the rear cable channel under the base |
+| 87 | `w_hole_z` | `watch_z - watch_pocket_d / 2 + plug_hole_t / 2` | 49.5 | mm |  | Watch cable hole centre height (at pocket bottom rim) |
+| 88 | `mag_hole_r` | `puck_pocket_d / 2 - plug_hole_t / 2` | 24.45 | mm |  | MagSafe cable hole centre below pad centre (at pocket rim) |
+| 89 | `w_hole_y` | `front_y + post_d / 2 + plug_hole_w / 2` | 9.075 | mm |  | Watch cable drop hole centre Y (just behind post) |
+| 90 | `s_hole_y` | `stem_y + stem_t / cos(pad_tilt) + foot_blend_r + plug_hole_w / 2` | 36.748 | mm |  | MagSafe cable drop hole centre Y (behind stem blend) |
+| 91 | `relief_h` | `pods_floor_z - (plug_l - plug_tip)` | 16.1 | mm |  | Height of cable bend pocket under the AirPods plug |
+| 92 | `exit_w` | `3 * cable_d + 4 * clearance` | 15.8 | mm |  | Back exit width (3 cables side by side) |
+| 93 | `exit_h` | `cable_w` | 5.6 | mm |  | Back exit height |
+| 94 | `foot_x` | `base_l / 2 - 30` | 80 | mm |  | Foot centre X (both sides) |
+| 95 | `foot_y` | `base_w / 2 - 20` | 30 | mm |  | Foot centre Y (front and back) |
+| 96 | `foot_pocket` | `foot_t - foot_gap` | 2 | mm |  | Foot pocket depth |
+| 97 | `cam_gap` | `magsafe_y - pad_d / 2 - cam_inset - cam_h` | 1.505 | mm |  | CHECK > 0: camera plateau clears pad |
+| 98 | `portrait_gap` | `pad_z - phone_h / 2 * cos(pad_tilt) - base_t` | 32.549 | mm |  | CHECK > 0: portrait phone above base |
+| 99 | `land_gap` | `pad_z - phone_w / 2 * cos(pad_tilt) - post_h` | 14.547 | mm |  | CHECK > 0: landscape phone above watch post |
+| 100 | `land_gap_pods` | `pad_z - phone_w / 2 * cos(pad_tilt) - pods_floor_z - pods_h` | 16.997 | mm |  | CHECK > 0: landscape phone above AirPods |
 
 ## Removed from the wedge design
 

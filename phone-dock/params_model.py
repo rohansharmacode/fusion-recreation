@@ -87,6 +87,8 @@ PARAMS = [
     ("chin_z", "watch_z - watch_case_w / 2", "mm", False, "Chin rest top: watch case sits here"),
     ("chin_d", "8", "mm", False, "Chin rest reach out of the post front"),
     ("chin_t", "wall", "mm", False, "Chin rest lip thickness (earlier fix: not thinner than wall)"),
+    ("chin_w", "22", "mm", False, "Chin rest width (X)"),
+    ("watch_face_y", "front_y - post_d / 2 + 1.5", "mm", False, "Y of the watch puck face (plane for pocket and chin)"),
     # --- AirPods cradle ---
     ("pods_well_d", "15", "mm", True, "Depth the AirPods case sits in the cradle"),
     ("pods_floor_z", "plug_l - plug_tip + bend_r + cable_d / 2", "mm", False, "Cradle floor height (earlier fix: room for plug + bend)"),
@@ -99,6 +101,11 @@ PARAMS = [
     ("plug_hole_t", "plug_t + 2 * fit", "mm", False, "Plug shaft thickness"),
     # --- Cables and feet ---
     ("chan_y", "25", "mm", False, "Y of the rear cable channel under the base"),
+    ("w_hole_z", "watch_z - watch_pocket_d / 2 + plug_hole_t / 2", "mm", False, "Watch cable hole centre height (at pocket bottom rim)"),
+    ("mag_hole_r", "puck_pocket_d / 2 - plug_hole_t / 2", "mm", False, "MagSafe cable hole centre below pad centre (at pocket rim)"),
+    ("w_hole_y", "front_y + post_d / 2 + plug_hole_w / 2", "mm", False, "Watch cable drop hole centre Y (just behind post)"),
+    ("s_hole_y", "stem_y + stem_t / cos(pad_tilt) + foot_blend_r + plug_hole_w / 2", "mm", False, "MagSafe cable drop hole centre Y (behind stem blend)"),
+    ("relief_h", "pods_floor_z - (plug_l - plug_tip)", "mm", False, "Height of cable bend pocket under the AirPods plug"),
     ("exit_w", "3 * cable_d + 4 * clearance", "mm", False, "Back exit width (3 cables side by side)"),
     ("exit_h", "cable_w", "mm", False, "Back exit height"),
     ("foot_x", "base_l / 2 - 30", "mm", False, "Foot centre X (both sides)"),

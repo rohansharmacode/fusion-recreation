@@ -8,6 +8,7 @@ AirPods Pro 2 (USB-C) in a raised cradle, steel weight plate in a pill-shaped ba
 | `PhoneStandParameters/` | Fusion script + manifest. Creates or updates the 100 user parameters. |
 | `PARAMETERS.md` | Full parameter table: expression, value Fusion should show, unit, star, comment. |
 | `BUILD.md` | Start here: files to use, build order, parts to buy. |
+| `GUIDE-Part0-files-and-basics.md` | Getting the script into Fusion (click by click) and Fusion basics. |
 | `GUIDE-Part1.md` | Click-by-click Fusion steps 0 to 7 (parameters, base, post, cradle, stem, hub, pad, soft edges). |
 | `GUIDE-Part2.md` | Steps 8 to 12: watch pocket, chin rest, cable paths. |
 | `GUIDE-Part3.md` | Steps 13 to 17: underside (plate pocket, channels, exit, feet). |

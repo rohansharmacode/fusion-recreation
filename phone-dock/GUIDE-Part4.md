@@ -1,129 +1,192 @@
-# Floating-pad 3-in-1 dock: Fusion guide, Part 4 (steps 18 to 23)
+# Part 4: Plate, stand-ins, materials, renders, drawing, export (steps 18 to 23)
 
-Part 4: steel plate body, simple reference bodies for the renders, materials, renders,
-the drawing and the exports.
+Coursework rule: no phone, watch or AirPods models from other files. Step 19 builds simple stand-ins
+from the same parameters, only for the renders.
 
-Coursework rule: do not insert phone, watch or AirPods models from other files. Step 19 models
-simple stand-ins from the same parameters instead.
-
-Status: not yet run in Fusion. Menu names below are from current Fusion; material and
-appearance names change between versions, so use the search words given.
+Status: not yet run in Fusion. Material and appearance names change between Fusion versions,
+so the steps give search words. If nothing matches, tell me what the list shows.
 
 ---
 
 ## Step 18. Steel plate body
 
-1. **Create Sketch** > the floor of the plate pocket (look from **BOTTOM**).
-2. **Project / Include** > **Project**: the 4 pocket floor edges.
-3. **CREATE** > **Offset**: select the projected loop, distance `clearance` (**0.50**) inward.
-   (Or: **Center Rectangle** `plate_l` x `plate_w`, centre on the projected loop's centre.)
-4. **FINISH SKETCH**. Rename `Plate`.
-5. **Extrude**: the inner rectangle, **Distance** `plate_t` (**12.00**) down (toward the table).
-   **Operation**: **New Body**. Rename the body `Steel plate`.
+1. Click **BOTTOM** on the ViewCube.
+2. **Create Sketch** > click the **floor of the plate pocket** (the flat face 12.5 deep inside the pocket).
+3. **Center Rectangle** inside the pocket, about 70 x 34. **Esc**.
+4. **Project / Include** > **Project** > click the 4 edges of the pocket floor > **OK**.
+5. **D**: rectangle X edge `plate_l` (**70.00**), Y edge `plate_w` (**34.00**).
+6. **D**: rectangle's left edge to the projected pocket left edge: `clearance` (0.50).
+7. **D**: rectangle's front edge to the projected pocket front edge: `clearance` (0.50).
+8. Check: black.
+9. **FINISH SKETCH**. Rename `Plate`.
+10. **E** > click the inner rectangle only.
+11. **Distance**: `plate_t` (**12.00**), going **down** toward the table (out of the pocket).
+12. **Operation**: **New Body**. **OK**.
+13. Browser > **Bodies** > rename the new body `Steel plate`.
 
-Check: plate is 70.00 x 34.00 x 12.00 and stops 0.50 short of the base bottom.
-
----
-
-## Step 19. Reference bodies for renders (from parameters)
-
-Make each a **New Body** and put them in a browser folder: right-click **Bodies** >
-**New Folder**, name `Reference (not printed)`, drag them in.
-
-1. **Phone**: **Create Sketch** on the pad front face. **Center Rectangle**, centre on the pad
-   centre (**Concentric**/Coincident with the pocket centre), `phone_h` (**149.61**) wide,
-   `phone_w` (**71.45**) tall, long side horizontal (landscape). **Fillet** the 4 sketch corners
-   `phone_corner_r` (12.80). **Extrude** `phone_t` (**8.25**) forward, **New Body**, name
-   `iPhone 16 Pro (ref)`. **Fillet** its front and back edge loops `phone_edge_r` (2.30).
-2. **MagSafe puck**: sketch on the puck pocket floor, circle `puck_d` (**55.40**) concentric.
-   **Extrude** `puck_t` (**4.50**) forward, **New Body**, `MagSafe puck (ref)`.
-3. **Watch puck**: sketch on the watch pocket floor, circle `watch_d` (**27.50**) concentric.
-   **Extrude** `watch_t` (**7.00**) forward, **New Body**, `Watch puck (ref)`.
-4. **AirPods case**: sketch on the well floor, **Center Rectangle** `pods_w` x `pods_t`
-   (**60.60 x 21.70**) centred on the well. **Extrude** `pods_h` (**45.20**) up, **New Body**,
-   `AirPods Pro 2 (ref)`. **Fillet** its 4 vertical edges 8.00 (`2 * wall`) and top loop 5.00.
-
-Check: with the phone body showing, look from **FRONT**: the picture matches concept view 02,
-phone bottom 14.5 above the watch post and 17.0 above the AirPods case.
+Check: **I** > plate bottom face > base bottom face: **0.500** (the plate sits 0.5 inside the pocket).
 
 ---
 
-## Step 20. Materials and appearances
+## Step 19. Stand-in bodies for the renders
 
-### 20a. Physical material (for mass)
-1. Right-click `Dock` > **Physical Material**. Search `PLA` (if not listed, `ABS`). Drag it onto `Dock`.
-2. Same for `Steel plate`: search `Steel`.
-3. Right-click `Steel plate` > **Properties**.
+### 19.1 Make a folder for them
+1. Browser > right-click **Bodies** > **New Folder**.
+2. Name it `Reference (not printed)`.
 
-Check: plate volume **28,560 mm^3**, mass about **224 g** (7.85 g/cm^3).
+### 19.2 Phone
+1. **Create Sketch** > click the **front face of the pad** (the flat ring around the pocket).
+2. **Project / Include** > **Project** > click the pad's outer circle edge > **OK**.
+3. **Center Rectangle**: click the **centre of the projected circle** (it snaps) > drag to a landscape
+   rectangle about 150 x 71 > click > **Esc**.
+4. **D**: long edge `phone_h` (**149.61**), short edge `phone_w` (**71.45**).
+5. Keep the long edge level: **Project / Include** > **Project** > in the browser click **Origin** > **X**
+   (the X axis) > **OK**. Then **Parallel**: the rectangle's long edge, then the projected X axis line.
+6. **MODIFY** > **Fillet** (sketch fillet) > click each of the 4 corners > type `phone_corner_r` (12.80) > Enter.
+7. **FINISH SKETCH**. Rename `Phone outline`.
+8. **E** > the rounded rectangle > **Distance** `phone_t` (**8.25**) forward > **New Body** > **OK**.
+9. Rename the body `iPhone 16 Pro (ref)`. Drag it into the `Reference (not printed)` folder.
+10. **F** > click its front edge loop and back edge loop > **Radius** `phone_edge_r` (2.30) > **OK**.
 
-### 20b. Appearance (for renders)
-**SOLID** > **MODIFY** > **Appearance** (A).
-1. **Apply to: Bodies/Components**. Search `matte` and drag a matte off-white or warm grey plastic
-   onto `Dock` (the Chalk look in the renders).
-2. **Apply to: Faces**. Search `anodized`, drag a grey anodized aluminium onto the stem faces,
-   the hub and the pad rim and back (the two-tone in the renders). Leave the base, post and cradle matte.
-3. `Steel plate`: search `steel satin`. Phone: search `glass` for the screen face and `titanium`
-   or `brushed` for the body. AirPods case: glossy white plastic. Pucks: white plastic.
+### 19.3 MagSafe puck
+1. **Create Sketch** > the puck pocket floor.
+2. **Center Diameter Circle**, **Concentric** with the pocket edge, **D** `puck_d` (**55.40**).
+3. **FINISH SKETCH**. Rename `MagSafe puck`.
+4. **E** > the circle > `puck_t` (**4.50**) forward > **New Body**. Rename `MagSafe puck (ref)`. Into the folder.
+
+Note: the phone body sits on the pad face and the puck body fills the pocket. They touch, which is correct.
+
+### 19.4 Watch puck
+1. **Create Sketch** > the watch pocket floor.
+2. **Center Diameter Circle**, **Concentric** with the pocket edge, **D** `watch_d` (**27.50**).
+3. **FINISH SKETCH**. Rename `Watch puck`.
+4. **E** > `watch_t` (**7.00**) forward > **New Body**. Rename `Watch puck (ref)`. Into the folder.
+
+### 19.5 AirPods case
+1. **Create Sketch** > the AirPods well floor.
+2. **Center Rectangle** on the well centre; **D** `pods_w` (**60.60**) and `pods_t` (**21.70**);
+   centre dimensions `pods_x` and `-front_y` from the origin.
+3. **FINISH SKETCH**. Rename `AirPods case`.
+4. **E** > the rectangle (not the plug shaft) > `pods_h` (**45.20**) up > **New Body**.
+   Rename `AirPods Pro 2 (ref)`. Into the folder.
+5. **F** > its 4 vertical edges > `2 * wall` (8.00) > **OK**.
+6. **F** > its top edge loop > `5` > **OK**. (Looks only; it is a stand-in.)
+
+Check: **FRONT** view with everything showing looks like concept view 02:
+phone bottom 14.5 above the post top and 17.0 above the AirPods case.
+
+---
+
+## Step 20. Materials
+
+### 20.1 Physical material (sets the mass)
+1. Browser: right-click `Dock` > **Physical Material**.
+2. In the search box type `PLA`. If nothing, type `ABS`.
+3. Drag the result onto `Dock` in the view. Close.
+4. Right-click `Steel plate` > **Physical Material** > search `Steel` > drag onto the plate > close.
+5. Right-click `Steel plate` > **Properties**.
+
+Check: **Volume** 28,560 mm^3, **Mass** about 224 g.
+
+### 20.2 Appearance (sets the look in renders)
+1. **SOLID** > **MODIFY** > **Appearance** (or press **A**).
+2. At the top, **Apply To**: **Bodies/Components**.
+3. Search `matte`. Pick a matte off-white or warm grey plastic. Drag it onto `Dock`.
+4. Change **Apply To** to **Faces**.
+5. Search `anodized`. Pick a grey anodized aluminium. Drag it onto each face of the stem, the hub,
+   and the pad rim and back (one face at a time). Leave the base, post and cradle matte.
+6. **Apply To**: **Bodies/Components**. `Steel plate`: search `steel` (satin or brushed).
+7. Phone body: search `titanium` or `brushed`; then **Faces**, search `glass` (dark) for the front face.
+8. AirPods case: search `plastic glossy white`. Both pucks: `plastic white`.
+9. Close the Appearance dialog.
 
 ---
 
 ## Step 21. Renders
 
-1. Workspace switcher (top left) > **RENDER**.
-2. **SETUP** > **Scene Settings**:
-   - **Environment Library** tab: drag `Photo Booth` (or another soft studio) onto the canvas.
-   - **Settings** tab: **Background**: Solid Color, dark charcoal (hex `17181B`).
-     **Ground plane** on, **Flatten ground** on, **Reflections** off for a matte look.
-   - **Camera**: Perspective, **Focal length** about 70 mm, **Exposure** adjust until white is not blown out.
-3. Make the named views from the concept renders:
-   - Orbit to match concept 01 (front-right, a little from above).
-     Browser > **Named Views** > right-click > **New Named View** > `Hero`.
-   - **FRONT** on the ViewCube > `Front StandBy`. **RIGHT** > `Side`.
-     Back-right from slightly above > `Rear structure`.
-4. For each named view: double-click it, then **RENDER** > **Render** (teapot):
-   **Image size** 1920 x 1080, **Renderer** Local, **Quality** Final (or Excellent), **Render**.
-5. In the **Rendering Gallery** at the bottom, open each image > **Save as** PNG.
+### 21.1 Set up the scene
+1. Top left, click the workspace name (**DESIGN**) > choose **RENDER**.
+2. **SETUP** > **Scene Settings**.
+3. **Environment Library** tab: drag **Photo Booth** (or another soft studio) onto the model.
+4. **Settings** tab:
+   - **Background**: Solid Color. Click the colour and enter hex `17181B` (dark charcoal).
+   - **Ground plane**: on. **Flatten ground**: on. **Reflections**: off.
+   - **Camera**: Perspective. **Focal length**: about 70 mm.
+   - **Exposure**: lower it if the white base looks blown out.
+5. Close Scene Settings.
 
-Check: 4 PNGs that look like concept views 01, 02, 04 and 07.
+### 21.2 Save the camera views
+1. Orbit (Shift + middle-drag) to a front-right view from slightly above, like concept 01.
+2. Browser > right-click **Named Views** > **New Named View**. Rename it `Hero`.
+3. ViewCube **FRONT** > new named view `Front StandBy`.
+4. ViewCube **RIGHT** > new named view `Side`.
+5. Orbit to back-right, slightly above, like concept 07 > new named view `Rear structure`.
+
+### 21.3 Render each view
+1. Browser > double-click the named view `Hero`.
+2. **RENDER** panel > **Render** (teapot icon).
+3. **Image Size**: 1920 x 1080. **Renderer**: Local Renderer. **Quality**: Final (or Excellent).
+4. Click **Render**. Wait (minutes, depending on your PC).
+5. The image appears in the **Rendering Gallery** at the bottom. Click it to open.
+6. **Save As** > PNG > name `dock-hero.png`.
+7. Repeat 1 to 6 for `Front StandBy`, `Side`, `Rear structure`.
+
+Check: 4 PNG files that look like concept views 01, 02, 04 and 07.
 
 ---
 
 ## Step 22. Drawing
 
-Before you start: in the design, hide the `Reference (not printed)` folder (eye icon).
+### 22.1 Prepare
+1. Workspace back to **DESIGN**.
+2. Browser: click the eye on the `Reference (not printed)` folder to hide the stand-ins.
+3. **Ctrl+S**, `Before drawing`.
 
+### 22.2 Create the drawing
 1. **File** > **New Drawing** > **From Design**.
-   - **Contents**: the `Dock` body (and `Steel plate` if you want it shown).
-   - **Standard**: ISO. **Units**: mm. **Sheet size**: A3. **Create**.
-2. Place the **Base View**: **Orientation** Front, **Scale** 1:2, **Style** Visible and Hidden Edges.
-   Click to place it lower left. Then move up and click for the Top view, right for the Right view,
-   up-right for an Iso view. Press Enter.
-3. **CREATE** > **Section View**: click the Top view, draw the cut line along the centre (through
-   the stem), place it. It shows the stem, the plate pocket and the exit slot.
-4. **DIMENSIONS** > **Dimension**, add at least:
-   - Front view: overall length **220**, base height **22**, pad centre height **126.8**.
-   - Top view: depth **100**, post **Ø35.5**, cradle **69.6 x 30.7**, post-to-cradle spacing **110**.
-   - Right view: angle **15°**, pad **Ø63.4**.
-   - Section: plate pocket **12.5** deep, base skin **9.5**.
-5. Title block: double-click it. Fill **Title** `3-in-1 Charging Dock`, your name, date,
-   material `PLA + steel plate`, scale `1:2`.
+2. **Contents**: select `Dock` (and `Steel plate` if you want it shown).
+3. **Standard**: ISO. **Units**: mm. **Sheet size**: A3.
+4. Click **OK**. A drawing tab opens with a base view following your mouse.
 
-Check: every view fits on the sheet, no dimension sits on top of another.
+### 22.3 Views
+1. In the **Drawing View** dialog: **Orientation**: Front. **Style**: Visible and Hidden Edges. **Scale**: 1:2.
+2. Click on the sheet, lower left, to place the front view. Click **OK**.
+3. **CREATE** > **Projected View** > click the front view > move up > click (top view) > move right > click
+   (right view) > move up-right > click (iso view) > press **Enter**.
+4. **CREATE** > **Section View** > click the top view.
+5. Click a point just in front of the base on its centre line, then a point just behind the base on
+   the centre line (the cut runs front to back through the stem). Press **Enter**.
+6. Move the mouse to place the section beside the views, click, then **OK**.
 
-6. **OUTPUT** > **Export PDF**.
+### 22.4 Dimensions
+**DIMENSIONS** > **Dimension**, then click edges and place:
+1. Front view: overall length **220**, base height **22**, pad centre height **126.8** (base bottom to pad centre mark).
+2. Top view: depth **100**, post **Ø35.5**, cradle **69.6** and **30.7**, post to cradle centres **110**.
+3. Right view: angle **15°** (stem front edge to vertical), pad **Ø63.4**.
+4. Section: plate pocket depth **12.5**, skin above it **9.5**, exit **5.6** high.
+5. Move any overlapping dimension so none sit on top of each other.
+
+### 22.5 Title block
+1. Double-click the title block (bottom right).
+2. Fill: **Title** `3-in-1 Charging Dock`, your name, the date, material `PLA + steel plate`, scale `1:2`.
+3. Click outside to finish.
+
+### 22.6 PDF
+1. **OUTPUT** > **Export PDF**.
+2. Save as `3-in-1-dock-drawing.pdf`.
 
 ---
 
 ## Step 23. Export
 
-1. Back in the design: **File** > **Export** > **Type**: Fusion Archive (`.f3d`). Save.
-2. Right-click `Dock` > **Save As Mesh** > **Format** STL (binary), **Units** mm,
-   **Refinement** High. Repeat for nothing else (the plate is bought steel, not printed).
-3. Optional: **File** > **Export** > **STEP** for a neutral CAD copy.
+1. Go back to the design tab.
+2. **File** > **Export**. **Type**: **Fusion Archive Files (*.f3d)**. Choose a folder. **Export**.
+3. Browser: right-click `Dock` > **Save As Mesh**. **Format**: STL (Binary). **Unit Type**: Millimeter.
+   **Refinement**: High. **OK** > save as `dock.stl`.
+4. Optional: **File** > **Export** > **STEP Files (*.stp)** for a neutral copy.
 
-Final checklist for marking:
-- [ ] Every sketch fully constrained (browser sketch icons show no red, all lines black).
+## Final checklist for marking
+- [ ] Every sketch fully constrained (all black; padlock icons in the browser).
 - [ ] 100 user parameters, each with a comment; 23 starred.
-- [ ] No Configurations used, nothing inserted from other files.
-- [ ] Renders (4 PNG), drawing (PDF), `.f3d` archive, STL.
+- [ ] No Configurations used. Nothing inserted from other files.
+- [ ] 4 render PNGs, the drawing PDF, the `.f3d` archive, the STL.

@@ -16,6 +16,7 @@ Keep open on a second screen (do not insert into Fusion):
 ## Order
 | Part | Steps | What you build | Guide |
 |---|---|---|---|
+| 0 | A, B | Download the script, put it in Fusion's Scripts folder, Fusion basics | `GUIDE-Part0-files-and-basics.md` |
 | 1 | 0 to 7 | Preferences, run script, pill base, watch post, AirPods cradle, tapered stem, hub, pad, soft edges | `GUIDE-Part1.md` |
 | 2 | 8 to 12 | Watch puck pocket, chin rest, cable holes and grooves in post and stem, edge breaks | `GUIDE-Part2.md` |
 | 3 | 13 to 17 | Underside: steel plate pocket, AirPods bend pocket, drop holes, channels, back exit, feet | `GUIDE-Part3.md` |

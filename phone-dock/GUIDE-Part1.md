@@ -116,7 +116,11 @@ Check:
    - Click the origin, then the circle centre, place the dimension **above** (horizontal distance).
      Type `pods_x`. Expected **55.00**.
    - Click the origin, then the circle centre, place it to the **side** (vertical distance).
-     Type `-front_y`. Expected **15.00**. (front_y is -15; the dimension needs a positive number.)
+     Type `-front_y`. Expected **15.00**.
+   Note: Fusion sketch dimensions are distances, always positive. Which side of the origin the centre
+   sits on comes from where you clicked it. So `pods_x` (55) puts it 55 left, because you clicked left;
+   `-front_y` turns -15 into 15. If a dimension flips the point across the origin, press Ctrl+Z and drag
+   the centre back to the right side before you add the dimension again.
 
 Check: circle is black, centre is left of and in front of the origin.
 
@@ -162,7 +166,9 @@ Check: fully constrained (black). The cradle sits as a mirror of the post about 
 5. **Extrude**: profile = the inner rectangle. **Distance**: `-pods_well_d` (cut downward).
    **Operation**: Cut. Expected **-15.00**. **OK**.
 6. **Fillet** the 4 vertical edges inside the well: **Radius**: `2 * wall` (8.00).
-   (Smaller than the case corner, so the case still drops in.)
+   (A pocket corner sharper than the case corner leaves a small gap at each corner, so the case drops in.
+   A pocket corner rounder than the case would collide with it. The case corner radius is not in the
+   model; 8 is an estimate, so test-fit with a print before the final part.)
 
 Check: Measure from the ground to the well floor = **30.10** (`pods_floor_z`).
 Wall between well and cradle outside = **4.00** on all four sides.
@@ -176,8 +182,9 @@ Wall between well and cradle outside = **4.00** on all four sides.
 5. **Extrude**: profile = the small rectangle. **Extent**: **All**, direction down. **Cut**. **OK**.
 
 Check: look from **BOTTOM**: a 12.65 x 6.80 slot goes right through the base under the cradle.
-The plug tip will stand `plug_tip` (6.65) above the well floor in the real dock; the shaft below
-leaves `bend_r` (13.80) of height for the cable bend. That is why the floor sits at 30.10.
+The floor height is the sum of what sits under it: plug overmould `plug_l - plug_tip` (14.00),
+plus the cable bend `bend_r` (13.80), plus half the cable `cable_d / 2` (2.30) = 30.10.
+Only the metal tip (`plug_tip`, 6.65) stands above the floor, into the AirPods port.
 
 6. **File** > **Save** (comment: `Step 4 AirPods cradle`).
 

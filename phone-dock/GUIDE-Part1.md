@@ -39,16 +39,18 @@ Status: not yet run in Fusion. If a **Check** value differs, stop and send me th
 1. Click the **UTILITIES** tab.
 2. **ADD-INS** panel > **Scripts and Add-Ins** (or press **Shift+S**).
 3. Type `Phone` in the search box.
-4. Click **PhoneStandParameters** once to select it.
-5. Click **Run**.
-6. Wait 2 to 5 seconds. A message box appears.
+4. Click the **PhoneStandParameters** name once. The right side shows its details: check the path
+   ends in `API\Scripts\PhoneStandParameters` (your new copy, not an old one).
+5. Make sure your new design is the open tab behind the dialog (the script adds to the active design).
+6. Click the **▶** arrow in the **Run** column of that row. (Older Fusion: a **Run** button.)
+7. Wait 2 to 5 seconds. A message box appears.
 
 Check: the message says
 `Added 100, updated 0 (total 100 parameters).`
 and below it `All derived values match.` There is no line starting `CHECK FAILED` or `MISMATCH`.
 
-7. Click **OK** on the message.
-8. Close the Scripts and Add-Ins dialog.
+8. Click **OK** on the message.
+9. Click **Close** on the Scripts and Add-Ins dialog.
 
 If you see `MISMATCH`, take a screenshot of the whole message and send it to me. Do not carry on.
 

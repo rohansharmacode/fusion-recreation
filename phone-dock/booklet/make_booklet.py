@@ -426,19 +426,19 @@ pages.append(page(2, "Base slab", S1, v3d(2, "base", k=3.0, center=(0, 0, 25)),
 pages.append(page(3, "Watch post", S1, v3d(3, "post", k=3.0, center=(0, 0, 35)),
     do=[("Create Sketch", "base top face"), ("Center Diameter Circle", "left, front"), ("D", "circle, origin to centre x2"),
         ("Extrude", "Join"), ("Fillet", "top edge")],
-    typ=[("post_d", "35.5"), ("pods_x", "55 (left)"), ("-front_y", "15 (front)"), ("post_h - base_t", "55.75"), ("3 * fillet_r", "6")],
+    typ=[("post_d", "35.5"), ("pods_x", "55 (left)"), ("-front_y", "15 (front)"), ("post_h - base_t", "55.75 (extrude box)"), ("3 * fillet_r", "6 (fillet box)")],
     inset=ins_circle_top(WX, FY, P0["post_d"], "post_d", "pods_x", "-front_y"), check="post top 77.75 above XY"))
 
 pages.append(page(4, "AirPods cradle", S1, v3d(4, "cradle", k=3.0, center=(0, 0, 35)),
     do=[("Create Sketch", "base top face"), ("Center Rectangle", "right, front"), ("D", "2 edges, centre x2"),
         ("Extrude", "Join"), ("Fillet", "4 vertical corners")],
-    typ=[("cradle_l", "69.6"), ("cradle_t", "30.7"), ("pods_top_z - base_t", "23.1"), ("2 * wall", "8")],
+    typ=[("cradle_l", "69.6"), ("cradle_t", "30.7"), ("pods_top_z - base_t", "23.1 (extrude box)"), ("2 * wall", "8 (fillet box)")],
     inset=ins_circle_top(PX, FY, 0, ("cradle_l", "cradle_t"), "pods_x", "-front_y", rect_wh=(P0["cradle_l"], P0["cradle_t"]))))
 
 pages.append(page(5, "Well and plug shaft", S1, v3d(5, "well", k=4.2, center=(45, -15, 35)),
     do=[("Sketch on cradle top", "Center Rectangle"), ("Extrude", "Cut, down"), ("Fillet", "4 well corners"),
         ("Sketch on well floor", "small Center Rectangle"), ("Extrude", "Cut, All, down")],
-    typ=[("well_l", "61.6"), ("well_t", "22.7"), ("-pods_well_d", "-15"), ("plug_hole_w", "12.65"), ("plug_hole_t", "6.8")],
+    typ=[("well_l", "61.6"), ("well_t", "22.7"), ("-pods_well_d", "-15 (extrude box)"), ("2 * wall", "8 (fillet box)"), ("plug_hole_w", "12.65"), ("plug_hole_t", "6.8")],
     inset=ins_circle_top(PX, FY, 0, ("well_l", "well_t"), "pods_x", "-front_y", rect_wh=(P0["well_l"], P0["well_t"]),
                          inner_rect=[(P0["plug_hole_w"], P0["plug_hole_t"])]),
     check="well floor 30.1 above XY"))

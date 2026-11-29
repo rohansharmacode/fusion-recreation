@@ -44,7 +44,7 @@ def web(v, hi):
     while da > math.pi: da -= 2*math.pi
     while da < -math.pi: da += 2*math.pi
     arc = [(C[0] + r*math.cos(a1 + da*k/20), C[1] + r*math.sin(a1 + da*k/20)) for k in range(21)]
-    hw = P0["stem_w"]/2
+    hw = P0.get("web_w", P0["stem_w"])/2
     pal = ACC if hi else GREY
     # curved strips (front surface), lit by their normal
     for k in range(20):
@@ -105,8 +105,8 @@ def view(stage, hi, cam, k, center, W=960, H=880, devices=False):
 def target():
     W, H = 1800, 1100
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}"><rect width="{W}" height="{H}" fill="#17181B"/>',
-         '<text x="50" y="72" font-size="40" font-weight="700" fill="#F4F1EC" font-family="Arial">Target: your dock with the adaptive-base upgrade</text>',
-         '<text x="52" y="108" font-size="20" fill="#A8A39B" font-family="Arial">Same model you built, plus: a sweeping web from base to stem, a big collar behind the pad, bigger blends where each device rises out of the base.</text>']
+         '<text x="50" y="72" font-size="40" font-weight="700" fill="#F4F1EC" font-family="Arial">Draft: your dock after the parameter changes</text>',
+         '<text x="52" y="108" font-size="20" fill="#A8A39B" font-family="Arial">Thicker 30 mm base (AirPods in a low tray), chunkier neck 40 to 26 wide, R60 web sweeping up the front, 55 mm collar, R10 base edge.</text>']
     vw, vh, b = view(3, None, "hero", 3.6, (0, 0, 72), 1100, 900, devices=True)
     o.append(f'<svg x="10" y="130" width="1100" height="900" viewBox="0 0 {vw} {vh}">{b}</svg>')
     for i, (cam, k, c, label) in enumerate([("side", 2.6, (0, 10, 72), "SIDE: THE WEB SWEEPS UP THE STEM"),

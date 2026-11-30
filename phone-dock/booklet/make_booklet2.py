@@ -294,7 +294,9 @@ pages.append(page("15.4", "Cut the stem groove", S15, v3d(15, "mgroove", "rear34
     check="From BACK: a slot from the pad hole down the stem to the base. Stem keeps 6.9 in front of it.", view_label="3D VIEW FROM BEHIND"))
 
 SU = "Underside · all sketches on the base BOTTOM face"
-def U(hi): return ("2d",) + under(hi)
+def U(hi):
+    body, w, h = under(hi)
+    return ("2d", w, h, body)
 pages.append(page("16", "Steel plate pocket", "Step 16 · " + SU, U("plate"),
     [("ViewCube: BOTTOM", None), ("Create Sketch > click the flat bottom face (inside the chamfer)", None),
      ("Line from origin along Y, press X, Horizontal/Vertical (centre line)", None),

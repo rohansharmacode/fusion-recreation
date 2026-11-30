@@ -415,7 +415,7 @@ def under_base(bp, done):
     bp.label((-bl / 2 + 8, bwid / 2 - 4), "BACK (Y +)", MUTED, 14, "start")
     bp.label((-bl / 2 + 8, -bwid / 2 + 6), "FRONT (Y −)", MUTED, 14, "start")
 def UBP(): 
-    b = BP(80, 210, 930, 800, -bl / 2 - 6, bl / 2 + 6, -bwid / 2 - 12, bwid / 2 + 12, "X (mm)  (drawn as seen from the TOP; from BOTTOM your screen may be mirrored)", "Y (mm)", 5)
+    b = BP(80, 210, 930, 800, -bl / 2 - 6, bl / 2 + 6, -bwid / 2 - 12, bwid / 2 + 12, "X (mm). Drawn from the TOP. In Fusion's BOTTOM view this is flipped top-to-bottom: FRONT (and the AirPods plug slot) is at the TOP of your screen", "Y (mm)", 5)
     b.grid(); return b
 SU = "Underside · every sketch on the flat BOTTOM face (ViewCube BOTTOM)"
 

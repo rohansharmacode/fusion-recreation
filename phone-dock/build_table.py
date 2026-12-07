@@ -4,7 +4,10 @@ V = evaluate()
 OLD = {"view_angle": "pad_tilt (lean from vertical, not view angle)", "lip_h": "none (no ledge: MagSafe holds the phone)",
        "ledge_z": "pad_z", "rest_margin": "none", "bay_w": "cradle_l", "slot_w": "none (no phone slot)", "case_t": "none",
        "chan_y": "none (underside wiring simplified)", "w_hole_y": "none (watch cable runs off the back)",
-       "s_hole_y": "none (MagSafe cable runs off the back)", "exit_w": "AirPods channel only (cable_w)", "exit_h": "cable_w"}
+       "s_hole_y": "none (MagSafe cable runs off the back)", "exit_w": "AirPods channel only (cable_w)", "exit_h": "none",
+       "plate_l": "none (no steel plate)", "plate_w": "none (no steel plate)", "plate_t": "none (no steel plate)",
+       "plate_y": "none (no steel plate)", "plate_top": "none (no steel plate)", "bend_h": "none (blind plug socket, no bend pocket)",
+       "chan_w": "none (no underside channel)"}
 def is_num(e):
     try: float(e); return True
     except ValueError: return False

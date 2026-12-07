@@ -4,7 +4,9 @@ from params_model import PARAMS, evaluate
 
 V = evaluate()
 OLD = ["view_angle", "lip_h", "ledge_z", "rest_margin", "bay_w", "slot_w", "case_t",
-       "chan_y", "w_hole_y", "s_hole_y", "exit_w", "exit_h"]
+       "chan_y", "w_hole_y", "s_hole_y", "exit_w", "exit_h",
+       "plate_l", "plate_w", "plate_t", "plate_y", "plate_top", "bend_h", "chan_w",
+       "plate_skin", "relief_h", "cable_w"]
 
 TEMPLATE = '''"""PhoneStandParameters: creates or updates the user parameters for the
 floating-pad 3-in-1 dock (iPhone 16 Pro, Apple Watch, AirPods Pro 2 USB-C).

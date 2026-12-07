@@ -92,8 +92,9 @@ for (sx, sy, d) in ((-1, 1, P["lens_d"]), (1, 1, P["lens_d"]), (1, -1, P["lens_d
 b.poly([(cs0, ct0), (cs1, ct1)], "#1F5FBF", "none", 1.2, dash="6 4")
 b.dim((cs0, ct1), (cs1, ct1), 30, f"cam_h = {f2(P['cam_h'])}")
 b.dim((cs0, ct0), (cs0, ct1), 120, f"cam_w = {f2(P['cam_w'])}")
-b.dim((cs1, ct1), (hw, ct1), 70, f"cam_in = {f2(P['cam_in'])}")
-b.dim((hw, ct1), (hw, hh), -40, f"cam_in = {f2(P['cam_in'])}")
+b.poly(ring(D["circle_pts"](0, 0, 1.2)), "#8E5CC9", "#8E5CC9", 2)
+b.dim((0, -hh - 4), (cs1, -hh - 4), 0, f"phone_h / 2 - cam_in = {f2(cs1)}")
+b.dim((hw + 4, 0), (hw + 4, ct1), 0, f"phone_w / 2 - cam_in = {f2(ct1)}")
 b.pin(1, (cx, cy), "Midpoint of the diagonal = bump centre", -260, -30)
 b.pin(2, (cx + dx, cy + dy), f"3 lenses lens_d = {f2(P['lens_d'])}, cam_h/4 and cam_w/4 from centre", -120, 150)
 b.pin(3, (cx - dx, cy - dy), f"flash flash_d = {f2(P['flash_d'])}", -200, 60)
@@ -101,14 +102,14 @@ b.pin(4, (cs0, ct0), "corners: sketch fillet phone_r / 2 = 6.40 (approx.)", -40,
 pages.append(shell("22.3", "Phone: camera bump sketch", S,
     banner("SKETCH ON: pad front face   VIEW: FRONT") + b.svg(),
     ["Create Sketch > the pad front face again. ViewCube FRONT",
-     "Project > the 4 straight back edges of the phone body (purple)",
+     "Project > the pad's outer circle edge (gives the pad centre point). Do NOT measure from the phone's back edges: the edge round makes them 2.3 smaller",
      "2-Point Rectangle at the RIGHT end, near the TOP edge. Esc",
      "D: width > cam_h. D: height > cam_w",
-     "D: right edge > phone right edge > cam_in. D: top edge > phone top edge > cam_in",
+     "D: pad centre > outer (end) edge > phone_h / 2 - cam_in. D: pad centre > top edge > phone_w / 2 - cam_in",
      "Sketch fillet the 4 corners: phone_r / 2 (pin 4)",
      "Optional: construction diagonal, centre = its Midpoint (pin 1). 3 lens circles lens_d and 1 flash circle flash_d, centres cam_h / 4 across and cam_w / 4 up/down from the centre",
      "FINISH SKETCH. Rename: Camera bump"],
-    check="All black. Bump is outside the pad circle (cam_gap = 1.5 clear)."))
+    check="All black. Width 36.90, height 38.20. Inner edge 33.20 from the pad centre: 1.5 clear of the pad (cam_gap)."))
 
 # ---------- 22.4 bump extrude + combine ----------
 pages.append(shell("22.4", "Phone: extrude the bump and join", S,

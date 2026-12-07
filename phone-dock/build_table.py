@@ -2,7 +2,9 @@
 from params_model import PARAMS, evaluate
 V = evaluate()
 OLD = {"view_angle": "pad_tilt (lean from vertical, not view angle)", "lip_h": "none (no ledge: MagSafe holds the phone)",
-       "ledge_z": "pad_z", "rest_margin": "none", "bay_w": "cradle_l", "slot_w": "none (no phone slot)", "case_t": "none"}
+       "ledge_z": "pad_z", "rest_margin": "none", "bay_w": "cradle_l", "slot_w": "none (no phone slot)", "case_t": "none",
+       "chan_y": "none (underside wiring simplified)", "w_hole_y": "none (watch cable runs off the back)",
+       "s_hole_y": "none (MagSafe cable runs off the back)", "exit_w": "AirPods channel only (cable_w)", "exit_h": "cable_w"}
 def is_num(e):
     try: float(e); return True
     except ValueError: return False
@@ -13,10 +15,10 @@ lines = ["# Floating-pad dock: user parameters", "",
 for i, (n, e, u, s, c) in enumerate(PARAMS, 1):
     val = e if is_num(e) else f"{V[n]:.3f}".rstrip("0").rstrip(".")
     lines.append(f"| {i} | `{n}` | `{e}` | {val} | {u} | {'yes' if s else ''} | {c} |")
-lines += ["", "## Removed from the wedge design", "", "| Old | Replaced by |", "|---|---|"]
+lines += ["", "## Removed parameters", "", "| Old | Replaced by |", "|---|---|"]
 lines += [f"| `{k}` | {v} |" for k, v in OLD.items()]
 lines += ["", "## Checks", "", "These four must stay above 0. The script warns if one is not.", ""]
-for n in ("cam_gap", "portrait_gap", "land_gap", "land_gap_pods"):
+for n in ("cam_gap", "port_gap", "land_gap", "pods_gap"):
     lines.append(f"- `{n}` = {V[n]:.3f} mm")
 open("PARAMETERS.md", "w").write("\n".join(lines) + "\n")
 print("ok")

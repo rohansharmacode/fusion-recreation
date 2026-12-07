@@ -3,7 +3,8 @@ import os, pprint
 from params_model import PARAMS, evaluate
 
 V = evaluate()
-OLD = ["view_angle", "lip_h", "ledge_z", "rest_margin", "bay_w", "slot_w", "case_t"]
+OLD = ["view_angle", "lip_h", "ledge_z", "rest_margin", "bay_w", "slot_w", "case_t",
+       "chan_y", "w_hole_y", "s_hole_y", "exit_w", "exit_h"]
 
 TEMPLATE = '''"""PhoneStandParameters: creates or updates the user parameters for the
 floating-pad 3-in-1 dock (iPhone 16 Pro, Apple Watch, AirPods Pro 2 USB-C).
@@ -21,7 +22,7 @@ import adsk.fusion
 # (name, expression, unit, starred, comment), in dependency order
 PARAMS = __PARAMS__
 
-# Wedge-design parameters the floating-pad design no longer uses
+# Parameters this design no longer uses (wedge design; simplified underside wiring)
 OLD = __OLD__
 
 # Values this script expects Fusion to compute (mm or deg)
@@ -79,7 +80,7 @@ def run(context):
             if abs(got - EXPECTED[name]) > 1e-4:
                 bad.append("%s: Fusion %.4f, expected %.4f" % (name, got, EXPECTED[name]))
 
-        checks = [n for n in ("cam_gap", "portrait_gap", "land_gap", "land_gap_pods")
+        checks = [n for n in ("cam_gap", "port_gap", "land_gap", "pods_gap")
                   if ups.itemByName(n).value <= 0]
 
         msg = "Added %d, updated %d (total %d parameters)." % (added, updated, len(PARAMS))

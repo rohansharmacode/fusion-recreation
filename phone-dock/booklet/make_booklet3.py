@@ -160,7 +160,7 @@ def shell(code, title, stage, left_svg, steps, check=None, right_extra=""):
         o.append(f'<text x="{x0 + 14}" y="{1100 - h + 26}" font-size="16" font-weight="700" fill="#1F6B33" font-family="Arial">CHECK</text>')
         for j, ln in enumerate(lines):
             o.append(f'<text x="{x0 + 14}" y="{1100 - h + 50 + j * 22}" font-size="16" fill="#1F6B33" font-family="Arial">{esc(ln)}</text>')
-    o.append(f'<text x="{W - 24}" y="{H - 8}" font-size="13" fill="{MUTED}" text-anchor="end" font-family="Arial">3-in-1 dock blueprint booklet · original design, 100 parameters</text></svg>')
+    o.append(f'<text x="{W - 24}" y="{H - 8}" font-size="13" fill="{MUTED}" text-anchor="end" font-family="Arial">3-in-1 dock blueprint booklet · simplified names, 95 parameters</text></svg>')
     return "".join(o)
 
 def banner(text, x=40, y=150):

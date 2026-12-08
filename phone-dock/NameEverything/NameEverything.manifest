@@ -1,0 +1,10 @@
+{
+  "autodeskProduct": "Fusion",
+  "type": "script",
+  "author": "",
+  "description": {
+    "": "Names the dock's sketches, features, planes and bodies"
+  },
+  "supportedOS": "windows|mac",
+  "editEnabled": true
+}

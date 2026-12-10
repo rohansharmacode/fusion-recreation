@@ -7,11 +7,10 @@ Run: python3 make_sheet1_fusion.py <out_dir>  -> sheet1-fusion.svg / .html
 """
 import math, os, sys, tempfile
 
-OUT = sys.argv[1]
-os.makedirs(OUT, exist_ok=True)
-# make_drawings builds its old sheets on import; send those to a temp folder
-_tmp = tempfile.mkdtemp()
-sys.argv = [sys.argv[0], _tmp]
+OUT = sys.argv[1] if __name__ == "__main__" else None
+# make_drawings wants an output folder in argv; give it a temp one
+_argv = sys.argv
+sys.argv = [sys.argv[0], tempfile.mkdtemp()]
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import types
 md = types.ModuleType("make_drawings")
@@ -22,6 +21,7 @@ _src = _src.replace('sys.path.insert(0, os.path.join(os.path.dirname(__file__), 
 md.__dict__["__file__"] = os.path.join(os.path.dirname(os.path.abspath(__file__)), "make_drawings.py")
 exec(compile(_src, "make_drawings.py", "exec"), md.__dict__)
 sys.modules["make_drawings"] = md
+sys.argv = _argv
 from make_drawings import (P, T, INK, LC, f, round_poly, rect, circle_pts, ellipse_pts,
                            pill_pts, hull, front_base, front_post, front_cradle, stem_halfwidth,
                            yz, B, up, nf, View)
@@ -83,7 +83,7 @@ class FSheet(md.Sheet):
         lab(c3, r2, "DWG No."); val(c3, r2, "DOCK-001")
         lab(c3, r3, "Rev."); val(c3, r3, "A")
         lab(c3 + 10, r3, "Date of issue"); val(c3 + 10, r3, "10/12/2026", 3.0)
-        lab(x0 + w - 15, r3, "Sheet"); val(x0 + w - 15, r3, "1/3")
+        lab(x0 + w - 15, r3, "Sheet"); val(x0 + w - 15, r3, f"{self.num}/{self.total}")
 
 
 class MirrorView(View):
@@ -99,7 +99,7 @@ def cross(v, x, y, size=4):
 
 
 def build():
-    sh = FSheet(1, 3, "", "1:2")
+    sh = FSheet(1, 2, "", "1:2")
 
     # ---------------- FRONT VIEW (top left) ----------------
     v = sh.view(100, 125, S)
@@ -223,10 +223,13 @@ def build():
     return sh
 
 
-sh = build()
-svg = sh.svg()
-open(os.path.join(OUT, "sheet1-fusion.svg"), "w").write(svg)
-open(os.path.join(OUT, "sheet1-fusion.html"), "w").write(
-    '<!doctype html><html><head><meta charset="utf-8"><style>@page{size:420mm 297mm;margin:0}body{margin:0}'
-    'svg{display:block}</style></head><body>' + svg + "</body></html>")
-print("ok")
+
+if __name__ == "__main__":
+    os.makedirs(OUT, exist_ok=True)
+    sh = build()
+    svg = sh.svg()
+    open(os.path.join(OUT, "sheet1-fusion.svg"), "w").write(svg)
+    open(os.path.join(OUT, "sheet1-fusion.html"), "w").write(
+        '<!doctype html><html><head><meta charset="utf-8"><style>@page{size:420mm 297mm;margin:0}body{margin:0}'
+        'svg{display:block}</style></head><body>' + svg + "</body></html>")
+    print("ok")

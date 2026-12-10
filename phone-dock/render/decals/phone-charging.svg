@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2556" height="1220" viewBox="0 0 2556 1220">
+<defs><radialGradient id="g" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#3a3a40"/><stop offset="0.6" stop-color="#16161a"/><stop offset="1" stop-color="#050506"/></radialGradient></defs>
+<rect width="2556" height="1220" fill="url(#g)"/>
+<circle cx="1278.0" cy="550.0" r="300" fill="none" stroke="#2a3a2e" stroke-width="44"/>
+<path d="M1278.0,250.0 A300,300 0 1 1 1101.7,307.3" fill="none" stroke="#3ddc6a" stroke-width="44" stroke-linecap="round"/>
+<path d="M1303.0,400.0 L1203.0,570.0 L1273.0,570.0 L1253.0,700.0 L1353.0,530.0 L1283.0,530.0 Z" fill="#3ddc6a"/>
+<text x="1278.0" y="1000.0" font-family="Arial, Helvetica, sans-serif" font-size="96" fill="#e8e8ea" text-anchor="middle">90% Charged</text>
+</svg>
